@@ -454,14 +454,14 @@ function resetRules() {
       </p>
       <strong>数据保留</strong>
       <p>
-        导入只保留在本页内存。运行回测时会把完整日线、参数和结果保存到配置的数据库（离线模式保存到本机文件），历史列表显示最近
+        导入只保留在本页内存。运行回测时会把完整日线、参数和结果保存到数据库，历史列表显示最近
         30 份。自选星标保存在当前浏览器。
       </p>
     </div>
     <form v-else class="guideText" @submit.prevent="add">
       <p>
         按日期升序排列，成交量以股为单位。可买、可卖为可选列，填 1 或
-        0。运行回测会将完整日线保存到配置的数据库或离线文件。
+        0。运行回测会将完整日线保存到数据库。
       </p>
       <button type="button" class="reset" @click="csv" :disabled="!stock">
         <Download />下载当前日线作为模板

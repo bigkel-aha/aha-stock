@@ -1,7 +1,7 @@
 package aha.stock.research;
 
 import aha.stock.common.ResearchRequest;
-import aha.stock.infrastructure.ReportStore;
+import aha.stock.infrastructure.MysqlReports;
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.IOException;
@@ -18,10 +18,10 @@ import org.springframework.web.client.*;
 @RequestMapping("/api/reports")
 public class ResearchController {
     private final RestClient quant;
-    private final ReportStore store;
+    private final MysqlReports store;
     private final ObjectMapper mapper;
 
-    public ResearchController(@Value("${stock.quant-url}") String baseUrl, ReportStore store, ObjectMapper mapper) {
+    public ResearchController(@Value("${stock.quant-url}") String baseUrl, MysqlReports store, ObjectMapper mapper) {
         var factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(2000);
         factory.setReadTimeout(20000);
@@ -90,7 +90,7 @@ public class ResearchController {
 
     @ExceptionHandler({DataAccessException.class, IOException.class})
     public ResponseEntity<?> storageError() {
-        return ResponseEntity.status(503).body(Map.of("message", "报告存储暂不可用，请检查数据库或本地存储后重试"));
+        return ResponseEntity.status(503).body(Map.of("message", "报告存储暂不可用，请检查数据库连接后重试"));
     }
 
     @GetMapping

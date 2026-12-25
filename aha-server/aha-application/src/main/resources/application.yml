@@ -1,9 +1,3 @@
-server:
-  address: 127.0.0.1
-  port: ${SERVER_PORT:8082}
-  compression:
-    enabled: true
-    min-response-size: 4KB
 spring:
   profiles:
     default: dev
@@ -17,12 +11,20 @@ spring:
       connection-timeout: 8000
   data:
     redis:
-      timeout: 3000ms
-      connect-timeout: 500ms
+      timeout: 3000
+
+server:
+  address: 127.0.0.1
+  port: ${SERVER_PORT:8082}
+  compression:
+    enabled: true
+    min-response-size: 4KB
+
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
   global-config:
     banner: false
+
 stock:
   quant-url: ${QUANT_URL:http://127.0.0.1:8092}

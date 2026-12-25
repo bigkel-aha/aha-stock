@@ -34,20 +34,47 @@ class BuildLayoutTest {
     }
 
     @Test
-    void onlyDevelopmentAndOfflineProfilesReadWebFilesFromDisk() {
+    void onlyDevelopmentReadsWebFilesFromDisk() {
         assertEquals("dev", config("application.yml").getProperty("spring.profiles.default"));
-        for (String name : List.of("dev", "local")) {
-            Properties props = config("application-" + name + ".yml");
-            assertTrue(props.containsValue("file:./aha-web/dist/"));
-            assertTrue(props.containsValue("file:../../aha-web/dist/"));
-            assertTrue(props.containsValue("classpath:/static/"));
-        }
+        Properties dev = config("application-dev.yml");
+        assertFalse(dev.containsKey("spring.config.import"));
+        assertTrue(dev.containsValue("file:./aha-web/dist/"));
+        assertTrue(dev.containsValue("file:../../aha-web/dist/"));
+        assertTrue(dev.containsValue("classpath:/static/"));
         for (String file : List.of("application.yml", "application-product.yml")) {
             Properties props = config(file);
             assertFalse(props.containsKey("spring.config.import"));
             assertFalse(props.stringPropertyNames().stream()
                     .anyMatch(k -> k.startsWith("spring.web.resources.static-locations")));
         }
+    }
+
+    @Test
+    void developmentHasDefaultsAndProductionUsesDeploymentSettings() {
+        Properties dev = config("application-dev.yml");
+        Properties product = config("application-product.yml");
+        var variables = java.util.Map.of(
+                "spring.datasource.url", "MYSQL_URL",
+                "spring.datasource.username", "MYSQL_USER",
+                "spring.datasource.password", "MYSQL_PASSWORD",
+                "spring.data.redis.host", "REDIS_HOST",
+                "spring.data.redis.port", "REDIS_PORT",
+                "spring.data.redis.password", "REDIS_PASSWORD");
+        variables.forEach((key, name) -> {
+            String prefix = "${" + name + ":";
+            String value = dev.getProperty(key, "");
+            assertTrue(value.startsWith(prefix) && value.endsWith("}") && value.length() > prefix.length() + 1, key);
+        });
+        assertTrue(dev.getProperty("spring.datasource.url").contains("/aha_stock?"));
+        assertFalse(dev.containsKey("spring.data.redis.username"));
+        assertEquals("${MYSQL_URL}", product.getProperty("spring.datasource.url"));
+        assertEquals("${MYSQL_USER:}", product.getProperty("spring.datasource.username"));
+        assertEquals("${MYSQL_PASSWORD:}", product.getProperty("spring.datasource.password"));
+        assertEquals("${REDIS_HOST}", product.getProperty("spring.data.redis.host"));
+        assertEquals("${REDIS_PORT:6379}", product.getProperty("spring.data.redis.port"));
+        assertEquals("${REDIS_USER:}", product.getProperty("spring.data.redis.username"));
+        assertEquals("${REDIS_PASSWORD:}", product.getProperty("spring.data.redis.password"));
+        assertNotEquals(dev.getProperty("stock.report-key-prefix"), product.getProperty("stock.report-key-prefix"));
     }
 
     private static Properties config(String file) {

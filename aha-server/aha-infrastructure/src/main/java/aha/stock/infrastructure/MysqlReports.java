@@ -7,15 +7,13 @@ import java.time.Instant;
 import java.sql.Timestamp;
 import java.util.*;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Profile;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 @Repository
-@Profile({"dev", "product"})
-public class MysqlReports implements ReportStore {
+public class MysqlReports {
     private final JdbcTemplate db;
     private final StringRedisTemplate cache;
     private final ObjectMapper mapper;
