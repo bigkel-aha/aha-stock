@@ -1,0 +1,15 @@
+# 离线模式只使用文件保存报告。
+spring:
+  web:
+    resources:
+      static-locations:
+        - file:./aha-web/dist/
+        - file:../../aha-web/dist/
+        - classpath:/static/
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+stock:
+  reports: ${STOCK_REPORTS:${STOCK_STORAGE:E:/StartBusiness/local-storage/aha-stock}/reports}

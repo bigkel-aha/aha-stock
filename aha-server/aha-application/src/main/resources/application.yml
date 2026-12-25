@@ -1,0 +1,28 @@
+server:
+  address: 127.0.0.1
+  port: ${SERVER_PORT:8082}
+  compression:
+    enabled: true
+    min-response-size: 4KB
+spring:
+  profiles:
+    default: dev
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+  datasource:
+    hikari:
+      maximum-pool-size: ${MYSQL_POOL_SIZE:8}
+      connection-timeout: 8000
+  data:
+    redis:
+      timeout: 3000ms
+      connect-timeout: 500ms
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+stock:
+  quant-url: ${QUANT_URL:http://127.0.0.1:8092}

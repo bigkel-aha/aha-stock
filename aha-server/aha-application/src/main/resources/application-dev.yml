@@ -1,0 +1,22 @@
+# 开发凭据保存在工程外，也可直接使用环境变量。
+spring:
+  config:
+    import: optional:file:${STOCK_HOME:E:/StartBusiness/aha-stock}/config/stock-dev.properties
+  web:
+    resources:
+      static-locations:
+        - file:./aha-web/dist/
+        - file:../../aha-web/dist/
+        - classpath:/static/
+  datasource:
+    url: ${STOCK_DB_URL:jdbc:mysql://192.168.56.10:23306/aha_stock?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${STOCK_DB_USER}
+    password: ${STOCK_DB_PASSWORD}
+  data:
+    redis:
+      host: ${STOCK_REDIS_HOST:192.168.56.10}
+      port: ${STOCK_REDIS_PORT:16379}
+      username: ${STOCK_REDIS_USER:}
+      password: ${STOCK_REDIS_PASSWORD:}
+stock:
+  report-key-prefix: 'aha:stock:dev:report:'

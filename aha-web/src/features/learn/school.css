@@ -1,0 +1,382 @@
+.school {
+  max-width: 1480px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 32px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.school h1 {
+  font-size: 26px;
+  margin: -6px 0 0;
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+}
+.school .pathline,
+.school .flexline,
+.school .ltabs,
+.school .pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.school .pathline {
+  font-size: 13px;
+  color: #53637d;
+  gap: 6px;
+}
+.school .pathline svg {
+  width: 15px;
+}
+.school .link,
+.school td button,
+.school tfoot button,
+.school .pager button,
+.school .source a {
+  color: var(--blue);
+  font-weight: 550;
+}
+.school .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  min-height: 28px;
+  font-size: 13px;
+}
+.school .ltabs {
+  gap: 6px;
+}
+.school .ltabs button,
+.school .chip {
+  font-weight: 550;
+  padding: 7px 14px;
+  border-radius: 8px;
+  color: #50617d;
+}
+.school .ltabs .active {
+  background: #172745;
+  color: #fff;
+}
+.school .sheet {
+  border: 1px solid #dfe6f2;
+  border-radius: 14px;
+  padding: 16px 18px;
+  background: white;
+  min-width: 0;
+}
+.school .duo,
+.school .reading {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.school .reading {
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 34%);
+}
+.school .tag {
+  font-size: 12px;
+  border: 1px solid var(--line);
+  color: #60708e;
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+.school .steps {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  justify-content: space-between;
+}
+.school .steps > button:not(.cta) {
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 9px;
+  padding: 10px;
+  color: #536582;
+  gap: 10px;
+  font-size: 13px;
+  border: 1px solid transparent;
+}
+.school .steps > button b {
+  border-radius: 50%;
+  background: #f1f4fa;
+  flex: none;
+  width: 23px;
+  height: 23px;
+  line-height: 23px;
+  text-align: center;
+}
+.school .steps > button strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+.school .steps > button.on {
+  background: #eef3ff;
+  border-color: #ccdaff;
+  color: #294387;
+}
+.school .steps > button.on strong {
+  color: var(--blue);
+}
+.school .steps > button.on b,
+.school .cta,
+.school .chip.chosen {
+  background: var(--blue);
+  color: white;
+}
+.school .cta {
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.school .takeaway {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.school .takeaway > svg {
+  padding: 9px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #eef3ff;
+  color: var(--blue);
+}
+.school .takeaway h3 {
+  font-size: 14px;
+}
+.school .takeaway p,
+.school .prose p {
+  color: #455775;
+  line-height: 1.85;
+}
+.school .note,
+.school .source {
+  font-size: 13px;
+  color: #60708a;
+  margin: 10px 0;
+}
+.school .prose,
+.school .source[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.school .source summary {
+  cursor: pointer;
+}
+.school .source p {
+  margin-top: 10px;
+}
+.school .chip {
+  background: #f1f4fa;
+  font-size: 13px;
+}
+.school select,
+.school input,
+.school textarea {
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid #dbe2ef;
+  min-width: 0;
+  max-width: 100%;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: white;
+}
+.school textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+}
+.school label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: #566581;
+  font-size: 13px;
+  max-width: 100%;
+}
+.school table {
+  width: 100%;
+  text-align: right;
+  border-collapse: collapse;
+  margin: 10px 0 16px;
+}
+.school th,
+.school td {
+  padding: 9px;
+  border-bottom: 1px solid #edf0f5;
+}
+.school th:first-child,
+.school td:first-child {
+  text-align: left;
+}
+.school th {
+  font-weight: 550;
+  color: #596982;
+  background: #f6f8fb;
+}
+.school tfoot {
+  font-weight: 600;
+}
+.school .highlight {
+  background: #eef3ff;
+}
+.school .pager {
+  justify-content: center;
+  margin: 10px auto;
+}
+.school .event {
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+.school .event .flexline {
+  margin-left: auto;
+  gap: 20px;
+}
+.school .courseDialog[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: 84dvh;
+}
+.school .catalogHead {
+  padding: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.school .catalogHead input {
+  margin-top: 12px;
+  width: 100%;
+}
+.school .catalogList {
+  overflow: auto;
+  padding: 0 14px 14px;
+}
+.school .catalogList h3 {
+  margin: 16px 8px 6px;
+}
+.school .catalogList a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 9px;
+  border-radius: 8px;
+}
+.school .catalogList a span {
+  color: #7d8ba5;
+  font-size: 12px;
+}
+.school .catalogList a:hover,
+.school .islesson {
+  background: #ecf2ff;
+  color: var(--blue);
+}
+@media (max-width: 910px) {
+  .school .reading,
+  .school .duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .school .takeaway {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .school .takeaway > div {
+    flex: 1 1 75%;
+  }
+}
+@media (max-width: 600px) {
+  .school {
+    gap: 10px;
+  }
+  .school h1 {
+    font-size: 21px;
+    margin: 0;
+  }
+  .school .pathline {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .school .ltabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .school .ltabs svg {
+    display: none;
+  }
+  .school .ltabs button {
+    padding: 9px 0;
+    font-size: 13px;
+  }
+  .school .chip {
+    padding: 8px 10px;
+  }
+  .school .sheet {
+    padding: 12px 10px;
+  }
+  .school .sheet h3 {
+    font-size: 15px;
+  }
+  .school .sheet .tag {
+    font-size: 11px;
+    margin-left: 0;
+  }
+  .school .flexline,
+  .school .event {
+    gap: 7px;
+  }
+  .school .event {
+    font-size: 13px;
+  }
+  .school .event .flexline {
+    width: 100%;
+    justify-content: space-around;
+  }
+  .school .steps > button:not(.cta) {
+    padding: 9px;
+  }
+  .school .pathline .push {
+    display: none;
+  }
+  .school table {
+    font-size: 12px;
+  }
+  .school th,
+  .school td {
+    padding: 8px 2px;
+  }
+  .school td:first-child {
+    max-width: 72px;
+  }
+  .school .link,
+  .school .pager button {
+    min-height: 36px;
+  }
+  .school .takeaway > svg {
+    display: none;
+  }
+  .school input[type='date'] {
+    width: 145px;
+  }
+}
+@media (min-width: 761px) and (max-width: 875px) {
+  header .guide {
+    font-size: 0;
+    gap: 0;
+    padding: 5px;
+  }
+  header nav.row {
+    margin-left: 10px;
+  }
+}

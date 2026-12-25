@@ -1,0 +1,61 @@
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+
+# Maven
+target/
+out/
+*.class
+*.jar.original
+dependency-reduced-pom.xml
+
+# Vite 与浏览器测试。保留 npm ci 使用的 package-lock.json。
+node_modules/
+/aha-web/dist/
+/aha-web/.vite/
+/aha-web/.vite-temp/
+/aha-web/coverage/
+/aha-web/playwright-report/
+/aha-web/test-results/
+/aha-web/public/learning/
+
+# 本机环境与凭据。application-local.yml 是无凭据的离线配置。
+.env
+.env.*
+!.env.example
+!.env.*.example
+stock-dev.properties
+application-local.properties
+application-local.yaml
+application-local.yml
+!/aha-server/aha-application/src/main/resources/application-local.yml
+*.jks
+*.p12
+*.pfx
+*.key
+
+# Python 与运行缓存
+__pycache__/
+.pytest_cache/
+.venv/
+*.py[cod]
+.run/
+/local-storage/
+/work/
+logs/
+*.log
+*.log.*
+*.hprof
+hs_err_pid*
+replay_pid*
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
